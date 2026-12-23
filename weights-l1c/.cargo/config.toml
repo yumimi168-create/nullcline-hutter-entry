@@ -1,0 +1,20 @@
+[build]
+target = "wasm32-unknown-unknown"
+
+[target.wasm32-unknown-unknown]
+rustflags = ["-C", "target-feature=+simd128", "-C", "link-arg=--initial-memory=805306368", "-C", "link-arg=--max-memory=805306368", "-C", "link-arg=-zstack-size=8192",
+  # found with flagsearch.py: smaller code
+  "-C", "llvm-args=--disable-lsr",
+  "-C", "llvm-args=--enable-gvn-hoist",
+  "-C", "llvm-args=--enable-newgvn",
+  "-C", "llvm-args=--scev-cheap-expansion-budget=0",
+  "-C", "llvm-args=--inline-threshold=40",
+  "-C", "llvm-args=--indvars-widen-indvars=false",
+  "-C", "llvm-args=--combiner-tokenfactor-inline-limit=0",
+  "-C", "llvm-args=--instcombine-max-sink-users=1",
+  "-C", "llvm-args=--two-entry-phi-node-folding-threshold=8",
+  "-C", "llvm-args=--disable-machine-sink",
+  "-C", "llvm-args=--enable-constraint-elimination=false",
+  "-C", "llvm-args=--sink-common-insts",
+  "-C", "llvm-args=--phi-node-folding-threshold=3",
+  "-C", "llvm-args=--replexitval=never"]
